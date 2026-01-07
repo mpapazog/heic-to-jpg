@@ -3,10 +3,12 @@
 
 import os, subprocess
 
-directory = '.'
+directory = 'C:\\Users\\Path'
 
 for filename in os.listdir(directory):
     if filename.lower().endswith(".heic"): 
-        print('Converting %s...' % os.path.join(directory, filename))
-        subprocess.run(["magick", "%s" % filename, "%s" % (filename[0:-5] + '.jpg')])
+        file_path = os.path.join(directory, filename)
+        print('Converting %s...' % file_path)
+
+        subprocess.run(["magick", "%s" % file_path, "%s" % (file_path[0:-5] + '.jpg')])
         continue
